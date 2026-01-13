@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_biblioteca_autor_tree" model="ir.ui.view">
+        <field name="name">biblioteca.autor.tree</field>
+        <field name="model">biblioteca.autor</field>
+        <field name="arch" type="xml">
+            <tree string="Autores">
+                <field name="name"/>
+                <field name="libro_count" widget="integer"/>
+                <field name="active"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="view_biblioteca_autor_form" model="ir.ui.view">
+        <field name="name">biblioteca.autor.form</field>
+        <field name="model">biblioteca.autor</field>
+        <field name="arch" type="xml">
+            <form string="Autor">
+                <sheet>
+                    <group>
+                        <field name="name"/>
+                        <field name="active"/>
+                    </group>
+                    <notebook>
+                        <page string="Libros">
+                            <field name="libro_ids" context="{'default_autor_id': active_id}">
+                                <tree editable="bottom">
+                                    <field name="name"/>
+                                    <field name="isbn"/>
+                                    <field name="fecha_publicacion"/>
+                                    <field name="state"/>
+                                    <field name="active"/>
+                                </tree>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_biblioteca_autor" model="ir.actions.act_window">
+        <field name="name">Autores</field>
+        <field name="res_model">biblioteca.autor</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+</odoo>
+
