@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+    <record id="demo_autor_1" model="biblioteca.autor">
+        <field name="name">Gabriel García Márquez</field>
+    </record>
+    <record id="demo_autor_2" model="biblioteca.autor">
+        <field name="name">Isabel Allende</field>
+    </record>
+
+    <record id="demo_libro_1" model="biblioteca.libro">
+        <field name="name">Cien años de soledad</field>
+        <field name="autor_id" ref="demo_autor_1"/>
+        <field name="isbn">9780307474728</field>
+        <field name="state">publicado</field>
+    </record>
+    <record id="demo_libro_2" model="biblioteca.libro">
+        <field name="name">La casa de los espíritus</field>
+        <field name="autor_id" ref="demo_autor_2"/>
+        <field name="isbn">9780553383805</field>
+        <field name="state">publicado</field>
+    </record>
+</odoo>
+
